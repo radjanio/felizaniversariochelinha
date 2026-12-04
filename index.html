@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b32">
+
+<title>Para Michele | Uma surpresa especial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5efe3;
+    color: #303b4d;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --night: #101b32;
+    --blue: #263d5c;
+    --gold: #e8c982;
+    --cream: #f5efe3;
+    --text: #303b4d;
+}
+
+/* ABERTURA */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    overflow: hidden;
+
+    background:
+    linear-gradient(
+        rgba(10, 19, 38, .45),
+        rgba(10, 19, 38, .75)
+    ),
+    url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1800')
+    center/cover;
+
+    color: white;
+}
+
+/* ESTRELAS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .7;
+    animation: brilho 3s infinite ease-in-out;
+}
+
+.star:nth-child(1) {
+    top: 15%;
+    left: 15%;
+}
+
+.star:nth-child(2) {
+    top: 30%;
+    left: 80%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(3) {
+    top: 70%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.star:nth-child(4) {
+    top: 20%;
+    left: 65%;
+    animation-delay: .5s;
+}
+
+.star:nth-child(5) {
+    top: 80%;
+    left: 75%;
+    animation-delay: 1.5s;
+}
+
+.star:nth-child(6) {
+    top: 50%;
+    left: 45%;
+    animation-delay: 2.5s;
+}
+
+.star:nth-child(7) {
+    top: 10%;
+    left: 45%;
+    animation-delay: 1.2s;
+}
+
+.star:nth-child(8) {
+    top: 60%;
+    left: 90%;
+    animation-delay: .8s;
+}
+
+@keyframes brilho {
+    0%, 100% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+/* CONTEÚDO DA ABERTURA */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+    animation: aparecer 2s ease;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: 400;
+    line-height: 1.2;
+    animation: aparecer 2.5s ease;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 13px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+    font-weight: 300;
+    animation: aparecer 3s ease;
+}
+
+.audio-button {
+    margin-top: 45px;
+    padding: 14px 32px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .4s;
+    font-family: inherit;
+    letter-spacing: 1px;
+}
+
+.audio-button:hover {
+    background: var(--gold);
+    color: var(--night);
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    color: #e8c982;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: flutuar 3s infinite ease-in-out;
+}
+
+/* SEPARADOR */
+
+.separator {
+    text-align: center;
+    padding: 30px;
+    color: #c4a66a;
+    font-size: 23px;
+    letter-spacing: 15px;
+}
+
+/* MENSAGEM */
+
+.message {
+    padding: 100px 25px;
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-label {
+    color: #b18b4f;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: #263d5c;
+    margin-bottom: 35px;
+}
+
+.message p {
+    font-size: 15px;
+    line-height: 2.2;
+    font-weight: 300;
+    color: #536071;
+}
+
+/* PLANETA */
+
+.planet-section {
+    background: #e9e0d1;
+    padding: 85px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.planet {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #e9d5a6,
+        #bd9560,
+        #8e7154
+    );
+
+    box-shadow:
+        inset -15px -12px 25px rgba(0,0,0,.2),
+        0 0 35px rgba(177,139,79,.2);
+
+    position: relative;
+    animation: flutuar 5s infinite ease-in-out;
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 40px;
+    border: 2px solid rgba(143,112,72,.7);
+    border-radius: 50%;
+    top: 35px;
+    left: -23px;
+    transform: rotate(-20deg);
+}
+
+.planet-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    font-weight: 400;
+    color: #34445c;
+    margin-bottom: 20px;
+}
+
+.planet-section p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    font-size: 14px;
+    color: #626b75;
+}
+
+/* GALERIA */
+
+.gallery {
+    padding: 100px 7%;
+}
+
+.gallery h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: #263d5c;
+    margin-bottom: 15px;
+}
+
+.gallery-description {
+    text-align: center;
+    color: #8c8275;
+    font-size: 13px;
+    margin-bottom: 50px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.photo {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e6ddce;
+    box-shadow: 0 10px 25px rgba(35,45,60,.08);
+}
+
+.photos img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.photos img:hover {
+    transform: scale(1.07);
+}
+
+/* FRASE */
+
+.quote {
+    background: var(--night);
+    color: white;
+    padding: 115px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote::before {
+    content: "✦";
+    position: absolute;
+    top: 25px;
+    left: 12%;
+    font-size: 25px;
+    color: var(--gold);
+    opacity: .5;
+}
+
+.quote::after {
+    content: "✧";
+    position: absolute;
+    bottom: 25px;
+    right: 12%;
+    font-size: 30px;
+    color: var(--gold);
+    opacity: .5;
+}
+
+.quote h2 {
+    max-width: 800px;
+    margin: auto;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1.5;
+}
+
+.quote p {
+    color: var(--gold);
+    margin-top: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* FINAL */
+
+.final {
+    padding: 125px 25px;
+    text-align: center;
+    background: #e9e0d1;
+}
+
+.final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 400;
+    color: #263d5c;
+}
+
+.final p {
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 2;
+    color: #626b75;
+}
+
+.signature {
+    margin-top: 55px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: #a17b46;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    background: var(--night);
+    color: #d9c69e;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: all 1.2s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 768px) {
+
+    .photos {
+        grid-template-columns: 1fr;
+    }
+
+    .photos img {
+        height: 360px;
+    }
+
+    .message h2 {
+        font-size: 38px;
+    }
+
+    .gallery h2 {
+        font-size: 36px;
+    }
+
+    .hero .eyebrow {
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 11px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ÁUDIO -->
+
+<audio id="audio" src="audio.mp3" preload="auto"></audio>
+
+<!-- ABERTURA -->
+
+<section class="hero">
+
+    <div class="stars">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            UMA SURPRESA ESPECIAL
+        </div>
+
+        <h1>
+            Para você, <span>Michele.</span>
+        </h1>
+
+        <p>
+            ALGUMAS PESSOAS TORNAM O UNIVERSO MAIS BONITO.
+        </p>
+
+        <button class="audio-button" onclick="reproduzirAudio()">
+            ♫ Ouvir novamente
+        </button>
+
+    </div>
+
+    <div class="scroll">
+        CONTINUE DESCENDO ↓
+    </div>
+
+</section>
+
+<!-- SEPARADOR -->
+
+<div class="separator">✦　✧　✦</div>
+
+<!-- MENSAGEM -->
+
+<section class="message reveal">
+
+    <div class="section-label">
+        UMA MENSAGEM PARA VOCÊ
+    </div>
+
+    <h2>Querida Michele,</h2>
+
+    <p>
+        Existem pessoas que chegam à nossa vida e,
+        mesmo sem perceber, tornam os dias mais especiais.
+
+        Pessoas que transformam momentos simples
+        em lembranças que carregamos para sempre.
+
+        <br><br>
+
+        Talvez você não saiba, mas sua amizade
+        representa muito para nós. E esta pequena
+        surpresa é apenas uma maneira de demonstrar
+        o carinho que temos por você.
+
+        <br><br>
+
+        Nem sempre conseguimos expressar em palavras
+        aquilo que sentimos. Algumas coisas simplesmente
+        precisam ser sentidas.
+
+        <br><br>
+
+        Esperamos que nunca lhe faltem motivos para sorrir,
+        coragem para continuar e pessoas verdadeiras
+        para caminhar ao seu lado.
+    </p>
+
+</section>
+
+<!-- PLANETA -->
+
+<section class="planet-section reveal">
+
+    <div class="planet"></div>
+
+    <h2>O essencial é invisível aos olhos.</h2>
+
+    <p>
+        Antoine de Saint-Exupéry escreveu essas palavras
+        em O Pequeno Príncipe.
+
+        <br><br>
+
+        Talvez seja justamente isso que torna a amizade
+        tão especial: não são os presentes, os lugares
+        ou as grandes ocasiões que definem o carinho
+        que sentimos por alguém.
+
+        São os gestos, as lembranças, as conversas
+        e os pequenos momentos que, muitas vezes,
+        passam despercebidos, mas permanecem conosco.
+
+        <br><br>
+
+        E algumas pessoas, mesmo sem perceber,
+        tornam nosso pequeno universo muito mais bonito.
+    </p>
+
+</section>
+
+<!-- GALERIA -->
+
+<section class="gallery reveal">
+
+    <div class="section-label" style="text-align:center;">
+        UM POUQUINHO DA NOSSA HISTÓRIA
+    </div>
+
+    <h2>Momentos especiais</h2>
+
+    <p class="gallery-description">
+        Porque algumas lembranças merecem ser eternizadas.
+    </p>
+
+    <div class="photos">
+
+        <div class="photo">
+            <img
+            src="-img1.jpg"
+            alt="Momento especial">
+        </div>
+
+        <div class="photo">
+            <img
+            src="img2.jpg">
+        </div>
+
+        <div class="photo">
+            <img
+            src="img4.jpg">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REFLEXÃO -->
+
+<section class="quote reveal">
+
+    <h2>
+        Algumas das coisas mais bonitas da vida
+        não podem ser medidas, compradas ou explicadas.
+        Apenas sentidas.
+    </h2>
+
+    <p>
+        UMA REFLEXÃO SOBRE A AMIZADE
+    </p>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final reveal">
+
+    <div class="section-label">
+        COM CARINHO
+    </div>
+
+    <h2>
+        Que bom ter você em nossas vidas, Michele.
+    </h2>
+
+    <p>
+        Que sua caminhada seja repleta de descobertas,
+        momentos inesquecíveis e pessoas que tornem
+        cada dia um pouco mais especial.
+
+        <br><br>
+
+        E que, independentemente de quantos caminhos
+        a vida apresente, você nunca perca a capacidade
+        de enxergar a beleza nas pequenas coisas.
+
+        <br><br>
+
+        Afinal, são elas que tornam a vida extraordinária.
+    </p>
+
+    <div class="signature">
+        Radjanio e Gilmaria.
+    </div>
+
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    FEITO COM CARINHO PARA MICHELE
+
+    <br><br>
+
+    ✦
+
+</footer>
+
+<script>
+
+// ÁUDIO
+
+const audio = document.getElementById("audio");
+
+function reproduzirAudio() {
+
+    audio.currentTime = 0;
+
+    audio.play().catch(() => {
+        console.log("Não foi possível reproduzir o áudio.");
+    });
+
+}
+
+// TENTATIVA DE REPRODUÇÃO AUTOMÁTICA
+
+window.addEventListener("load", () => {
+
+    audio.play().catch(() => {
+        console.log(
+            "O navegador bloqueou a reprodução automática."
+        );
+    });
+
+});
+
+// ANIMAÇÕES AO ROLAR A PÁGINA
+
+const elementos = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+elementos.forEach(elemento => {
+    observer.observe(elemento);
+});
+
+</script>
+
+</body>
+          </html>
+          
